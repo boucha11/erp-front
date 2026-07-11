@@ -58,6 +58,7 @@ export default function Sidebar() {
     { href: "/dashboard/admin/purchase",   label: t("purchaseModule"),   icon: Receipt         },
     { href: "/dashboard/admin/depots",     label: "Depots",              icon: Warehouse       },
     { href: "/dashboard/production",       label: "Production",          icon: Factory         },
+    { href: "/gestion-production",         label: "Gestion Production",  icon: Factory         },
     { href: "/dashboard/gmao",             label: "Gestion maintenance",                icon: Wrench          },
     { href: "/dashboard/admin/activity",   label: t("activity"),         icon: Activity        },
   ];

@@ -2,11 +2,13 @@
 
 
 import ProtectedRoute from "@/components/ProtectedRoute";
+import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Users, DollarSign, ShoppingCart, Megaphone,
   Download, Pencil, Trash2, X, Loader2, KeyRound, Eye, EyeOff, CheckCircle,
+  Factory,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import {
@@ -350,6 +352,27 @@ export default function AdminDashboard() {
                 )}
               </motion.div>
             ))}
+          </div>
+
+          {/* Admin module access */}
+          <div className={`${card} p-5`}>
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div className="flex items-center gap-4">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#c8202f]/10 text-[#c8202f]">
+                  <Factory size={18} />
+                </div>
+                <div>
+                  <p className="text-[10px] uppercase tracking-widest text-gray-500">GPAO</p>
+                  <h2 className="text-lg font-bold text-gray-900 dark:text-white">Gestion Production</h2>
+                </div>
+              </div>
+              <Link
+                href="/gestion-production"
+                className="inline-flex items-center justify-center rounded-xl bg-[#c8202f] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition hover:bg-[#a91b28]"
+              >
+                Ouvrir
+              </Link>
+            </div>
           </div>
 
           {/* Stats Row */}

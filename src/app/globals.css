@@ -1212,3 +1212,114 @@ input[type="number"] {
     justify-content: space-between;
   }
 }
+
+/* Integrated GPAO frontend */
+.gpao-module {
+  --navy-dark: #0d1b2a;
+  --navy-mid: #132336;
+  --navy-light: #1f3b57;
+  --accent: #c8202f;
+  --accent-light: #ef4454;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --bg: #f0f4ff;
+  --surface: #ffffff;
+  --border: #e2e6f0;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-soft: #94a3b8;
+  --blue-soft: #eef2ff;
+  --teal: #00b4a6;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.gpao-module * {
+  box-sizing: border-box;
+}
+
+.gpao-module .card {
+  background: var(--surface);
+  border: 1px solid rgba(27, 42, 107, .15);
+  border-radius: 1rem;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, .05);
+}
+
+.dark .gpao-module .card {
+  background: #111c35;
+  border-color: rgba(255, 255, 255, .10);
+}
+
+.gpao-module .data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.gpao-module .data-table th {
+  background: #0d1117;
+  color: white;
+  text-align: left;
+  padding: 13px 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gpao-module .data-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #edf1f7;
+  color: #0f172a;
+  vertical-align: middle;
+}
+
+.gpao-module .data-table tbody tr:hover {
+  background: rgba(200, 32, 47, .04);
+}
+
+.dark .gpao-module .data-table th {
+  background: #111827;
+}
+
+.dark .gpao-module .data-table td {
+  border-bottom-color: rgba(255, 255, 255, .08);
+  color: #f8fafc;
+}
+
+.dark .gpao-module .data-table tbody tr:hover {
+  background: rgba(200, 32, 47, .10);
+}
+
+.gpao-module .field {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: .75rem;
+  background: #fff;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.gpao-module .field:focus {
+  border-color: rgba(200, 32, 47, .55);
+  box-shadow: 0 0 0 3px rgba(200, 32, 47, .12);
+}
+
+.dark .gpao-module .field {
+  background: rgba(0, 0, 0, .20);
+  border-color: rgba(255, 255, 255, .10);
+  color: #fff;
+}
+
+.gpao-module .status-ok {
+  color: #047857;
+}
+
+.gpao-module .status-warn {
+  color: #b45309;
+}
+
+.gpao-module .status-danger {
+  color: #b91c1c;
+}

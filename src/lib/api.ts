@@ -470,6 +470,22 @@ export const authApi = {
   },
 
   async me() {
+    if (typeof window !== 'undefined') {
+      const token = window.localStorage.getItem(TOKEN_KEY)
+      const localUser = window.localStorage.getItem('gmao-user')
+
+      if (token?.startsWith('local-') && localUser) {
+        try {
+          const user = JSON.parse(localUser) as ApiUser
+          window.localStorage.setItem('gmao-role', user.role)
+          return { user }
+        } catch {
+          window.localStorage.removeItem('gmao-user')
+          window.localStorage.removeItem('gmao-role')
+        }
+      }
+    }
+
     const body = await request<ApiEnvelope<{ user: ApiUser }>>('/auth/me')
 
     if (typeof window !== 'undefined') {

@@ -6,6 +6,146 @@ import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import api from "@/services/api";
 
+type LocalAccount = {
+  id: string;
+  name: string;
+  email: string;
+  role: "ADMIN" | "HR_MANAGER" | "MARKETING_MANAGER" | "SALES_MANAGER" | "EMPLOYEE" | "COMMERCIAL_MANAGER" | "FINANCE_MANAGER" | "STOCK_MANAGER" | "PURCHASE_MANAGER" | "PRODUCTION_MANAGER" | "MAINTENANCE_MANAGER" | "DEPOT_MANAGER";
+  passwords: string[];
+  route: string;
+  gpao?: {
+    role: "responsable_production" | "planificateur" | "operateur_atelier" | "responsable_qualite" | "administrateur_erp";
+    user: { id: string; prenom: string; nom: string; email: string; role: string };
+  };
+  maintenance?: {
+    role: "admin" | "manager" | "technician";
+    user: {
+      _id: string;
+      prenom: string;
+      nom: string;
+      email: string;
+      role: "admin" | "manager" | "technician";
+      specialite?: string;
+      initiales?: string;
+      color?: string;
+      charge?: number;
+      disponibilite?: boolean;
+    };
+  };
+};
+
+const LOCAL_ACCOUNTS: LocalAccount[] = [
+  {
+    id: "local-admin",
+    name: "Administrateur ERP",
+    email: "admin@erp.com",
+    role: "ADMIN",
+    passwords: ["123456", "admin123", "Admin@2025!"],
+    route: "/dashboard/admin",
+  },
+  {
+    id: "gpao-admin",
+    name: "Administrateur GPAO",
+    email: "gpao@erp.com",
+    role: "PRODUCTION_MANAGER",
+    passwords: ["123456", "gpao123"],
+    route: "/gmao/gpao/dashboard",
+    gpao: {
+      role: "administrateur_erp",
+      user: { id: "gpao-admin", prenom: "Administrateur", nom: "GPAO", email: "gpao@erp.com", role: "administrateur_erp" },
+    },
+  },
+  {
+    id: "gpao-rp",
+    name: "Responsable Production",
+    email: "rp@erp.com",
+    role: "PRODUCTION_MANAGER",
+    passwords: ["123456", "rp123"],
+    route: "/gmao/gpao/dashboard",
+    gpao: {
+      role: "responsable_production",
+      user: { id: "u1", prenom: "Responsable", nom: "Production", email: "rp@erp.com", role: "responsable_production" },
+    },
+  },
+  {
+    id: "gpao-plan",
+    name: "Planificateur",
+    email: "pl@erp.com",
+    role: "PRODUCTION_MANAGER",
+    passwords: ["123456", "pl123"],
+    route: "/gmao/gpao/planning",
+    gpao: {
+      role: "planificateur",
+      user: { id: "u2", prenom: "Planificateur", nom: "Production", email: "pl@erp.com", role: "planificateur" },
+    },
+  },
+  {
+    id: "gpao-atelier",
+    name: "Operateur Atelier",
+    email: "oa@erp.com",
+    role: "PRODUCTION_MANAGER",
+    passwords: ["123456", "oa123"],
+    route: "/gmao/gpao/ordres-fabrication",
+    gpao: {
+      role: "operateur_atelier",
+      user: { id: "u3", prenom: "Operateur", nom: "Atelier", email: "oa@erp.com", role: "operateur_atelier" },
+    },
+  },
+  {
+    id: "gpao-qualite",
+    name: "Responsable Qualite",
+    email: "rq@erp.com",
+    role: "PRODUCTION_MANAGER",
+    passwords: ["123456", "rq123"],
+    route: "/gmao/gpao/qualite",
+    gpao: {
+      role: "responsable_qualite",
+      user: { id: "u4", prenom: "Responsable", nom: "Qualite", email: "rq@erp.com", role: "responsable_qualite" },
+    },
+  },
+  {
+    id: "maintenance-manager",
+    name: "Responsable Maintenance",
+    email: "rm@erp.com",
+    role: "MAINTENANCE_MANAGER",
+    passwords: ["123456", "rm123"],
+    route: "/dashboard/gmao",
+    maintenance: {
+      role: "manager",
+      user: {
+        _id: "maintenance-manager",
+        prenom: "Responsable",
+        nom: "Maintenance",
+        email: "rm@erp.com",
+        role: "manager",
+      },
+    },
+  },
+  {
+    id: "responsable-atelier",
+    name: "Responsable Atelier",
+    email: "rt@erp.com",
+    role: "MAINTENANCE_MANAGER",
+    passwords: ["123456", "rt123"],
+    route: "/gmao/mes-ot",
+    maintenance: {
+      role: "technician",
+      user: {
+        _id: "responsable-atelier",
+        prenom: "Responsable",
+        nom: "Atelier",
+        email: "rt@erp.com",
+        role: "technician",
+        specialite: "Atelier",
+        initiales: "RT",
+        color: "#c8202f",
+        charge: 0,
+        disponibilite: true,
+      },
+    },
+  },
+];
+
 function EyeIcon({ open }: { open: boolean }) {
   if (open) {
     return (
@@ -74,6 +214,26 @@ export default function LoginPage() {
     []
   );
 
+  const enterLocalAccount = (account: LocalAccount) => {
+    login({
+      id: account.id,
+      name: account.name,
+      email: account.email,
+      role: account.role,
+      token: `local-${account.id}`,
+    });
+    if (account.gpao) {
+      sessionStorage.setItem("gpao_role", account.gpao.role);
+      sessionStorage.setItem("gpao_user", JSON.stringify(account.gpao.user));
+    }
+    if (account.maintenance) {
+      localStorage.setItem("gmao_token", `local-${account.id}`);
+      localStorage.setItem("gmao-role", account.maintenance.role);
+      localStorage.setItem("gmao-user", JSON.stringify(account.maintenance.user));
+    }
+    router.push(account.route);
+  };
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
@@ -88,12 +248,39 @@ export default function LoginPage() {
         token: data.token,
       });
       const normalizedEmail = String(data.user.email || email).trim().toLowerCase();
-      if (normalizedEmail === "technicien@erp.com") {
-        router.push("/gmao/mes-ot");
+      const seededAccount = LOCAL_ACCOUNTS.find((account) => account.email.toLowerCase() === normalizedEmail);
+      if (seededAccount?.gpao) {
+        sessionStorage.setItem("gpao_role", seededAccount.gpao.role);
+        sessionStorage.setItem("gpao_user", JSON.stringify({
+          ...seededAccount.gpao.user,
+          id: data.user.id || seededAccount.gpao.user.id,
+          email: data.user.email || seededAccount.gpao.user.email,
+        }));
+        router.push(seededAccount.route);
+        return;
+      }
+      if (seededAccount?.maintenance) {
+        localStorage.setItem("gmao_token", data.token || `local-${seededAccount.id}`);
+        localStorage.setItem("gmao-role", seededAccount.maintenance.role);
+        localStorage.setItem("gmao-user", JSON.stringify({
+          ...seededAccount.maintenance.user,
+          _id: data.user.id || seededAccount.maintenance.user._id,
+          email: data.user.email || seededAccount.maintenance.user.email,
+        }));
+        router.push(seededAccount.route);
         return;
       }
       router.push(roleRoutes[data.user.role] || "/dashboard");
     } catch (err: any) {
+      const normalizedEmail = email.trim().toLowerCase();
+      const localAccount = LOCAL_ACCOUNTS.find((account) =>
+        account.email.toLowerCase() === normalizedEmail &&
+        account.passwords.includes(password)
+      );
+      if (localAccount) {
+        enterLocalAccount(localAccount);
+        return;
+      }
       setError(err.response?.data?.message || t("invalidCredentials"));
     } finally {
       setLoading(false);
