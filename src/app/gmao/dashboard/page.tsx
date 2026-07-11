@@ -27,14 +27,14 @@ export default function Dashboard() {
     Promise.all([
       gmaoApi.getDashboardKpi(),
       gmaoApi.getOrdresTravail(), // getOrdresTravail n'attend pas d'argument et renvoie un tableau brut
-      gmaoApi.getEquipements({ limit: 6 }), // getEquipements est paginÃ©
+      gmaoApi.getEquipements({ limit: 6 }), // getEquipements est paginé
       gmaoApi.getAlertes(),
     ])
       .then(([apiKpi, otsRes, eqsRes, alertes]) => {
         if (!mounted) return
         setKpi(apiKpi)
         setOrdresTravail(otsRes) // otsRes est directement le tableau ApiOrdreTravail[]
-        setEquipements(eqsRes.data) // Extraction de la propriÃ©tÃ© .data pour l'API paginÃ©e
+        setEquipements(eqsRes.data) // Extraction de la propriété .data pour l'API paginée
         setAlertesIA(alertes)
       })
       .catch(err => {
@@ -50,8 +50,8 @@ export default function Dashboard() {
     <AppLayout>
       <div className="ph flex ic jb">
         <div>
-          <h1>Tableau de bord GMAO</h1>
-          <p>Vue temps réel du parc machines, des alertes et de la performance de la maintenance</p>
+          <h1>Tableau de bord de gestion de la maintenance</h1>
+          <p>Vue en temps réel du parc de machines, des alertes et de la performance de la maintenance</p>
         </div>
         <div className="flex g8">
           <Link href="/gmao/ordres-travail?openCreate=1" className="btn btn-primary btn-sm">+ Créer un OT</Link>
@@ -67,7 +67,7 @@ export default function Dashboard() {
             <div style={{ fontWeight: 700, fontSize: 13.5, color: 'var(--danger-t)' }}>Alerte active - {activeAlerts[0].equipementNom}</div>
             <div style={{ fontSize: 12.5, color: '#B91C1C', marginTop: 2 }}>{activeAlerts[0].description}</div>
           </div>
-          <Link href="/gmao/iot" className="btn btn-danger btn-sm" style={{ flexShrink: 0 }}>Voir alerte</Link>
+          <Link href="/gmao/iot" className="btn btn-danger btn-sm" style={{ flexShrink: 0 }}>Voir l'alerte</Link>
         </div>
       )}
 
@@ -90,10 +90,10 @@ export default function Dashboard() {
 
       <div className="g2c" style={{ gap: 16, marginBottom: 16 }}>
         <div className="card">
-          <div className="ch"><span className="ct">Synthese du parc</span><span className="badge badge-info">{kpi.equipements.total} machines</span></div>
+          <div className="ch"><span className="ct">Synthèse du parc</span><span className="badge badge-info">{kpi.equipements.total} machines</span></div>
           <div className="cp flex fc g10">
             {[
-              { label: 'Operationnels', value: kpi.equipements.operationnels, color: 'var(--success)', badge: 'badge-success' },
+              { label: 'Opérationnels', value: kpi.equipements.operationnels, color: 'var(--success)', badge: 'badge-success' },
               { label: 'En maintenance', value: kpi.equipements.enMaintenance, color: 'var(--primary)', badge: 'badge-info' },
               { label: 'En panne', value: kpi.equipements.enPanne, color: 'var(--danger)', badge: 'badge-danger' },
             ].map(item => {
@@ -111,7 +111,7 @@ export default function Dashboard() {
             })}
             <div className="sep" />
             <div className="flex g8 fw">
-              <div className="sb" style={{ flex: 1 }}><div className="sbl">Disponibilite moyenne</div><div className="sbv">{kpi.maintenance.dispMoyenne}%</div></div>
+              <div className="sb" style={{ flex: 1 }}><div className="sbl">Disponibilité moyenne</div><div className="sbv">{kpi.maintenance.dispMoyenne}%</div></div>
               <div className="sb" style={{ flex: 1 }}><div className="sbl">MTTR moyen</div><div className="sbv">{kpi.maintenance.mttrMoyen}h</div></div>
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function Dashboard() {
 
         <div className="flex fc g14">
           <div className="card" style={{ flex: 1 }}>
-            <div className="ch"><span className="ct">État du parc machines</span><Link href="/gmao/equipements" style={{ fontSize: 12.5, color: 'var(--primary)', textDecoration: 'none', fontWeight: 500 }}>Détails</Link></div>
+            <div className="ch"><span className="ct">État du parc de machines</span><Link href="/gmao/equipements" style={{ fontSize: 12.5, color: 'var(--primary)', textDecoration: 'none', fontWeight: 500 }}>Détails</Link></div>
             <div className="cp flex fc g10">
               {equipements.slice(0, 6).map(eq => (
                 <div key={eq.idEquipement} className="flex ic g10">

@@ -265,7 +265,7 @@ export default function OTPage() {
     try {
       replaceOT(await gmaoApi.cloturerOrdreTravail(ot.mongoId, {
         resultat: 'resolved',
-        travailRealise: 'Intervention terminée depuis l’interface GMAO.',
+        travailRealise: 'Intervention terminée depuis l’interface Gestion maintenance.',
         tempsReel: ot.tempsEstime,
       }))
     } catch (err) {
@@ -409,7 +409,7 @@ export default function OTPage() {
       {newOT&&(
         <div className="modal-bg" onClick={e=>{if(e.target===e.currentTarget)setNewOT(false)}}>
           <div className="modal">
-            <div className="modal-h"><div><div style={{fontSize:11,color:'var(--t400)',fontWeight:600}}>GMAO PRO</div><div style={{fontSize:16,fontWeight:700,marginTop:2}}>Créer un Ordre de Travail</div></div><button className="cls" onClick={()=>setNewOT(false)}><XIcon/></button></div>
+            <div className="modal-h"><div><div style={{fontSize:11,color:'var(--t400)',fontWeight:600}}>Gestion maintenance</div><div style={{fontSize:16,fontWeight:700,marginTop:2}}>Créer un Ordre de Travail</div></div><button className="cls" onClick={()=>setNewOT(false)}><XIcon/></button></div>
             <div className="modal-b flex fc g14">
               <div className="ir"><label className="irl" style={{marginBottom:4}}>Équipement *</label><select className="input" value={form.equipement} onChange={e=>setForm(v=>({...v,equipement:e.target.value}))}>{equipements.map(e=><option key={e.idEquipement} value={e.mongoId??''}>{e.nom} – {e.localisation}</option>)}</select></div>
               <div className="g2c" style={{gap:10}}>
@@ -431,7 +431,7 @@ export default function OTPage() {
       {editOT&&(
         <div className="modal-bg" onClick={e=>{if(e.target===e.currentTarget)setEditOT(null)}}>
           <div className="modal">
-            <div className="modal-h"><div><div style={{fontSize:11,color:'var(--t400)',fontWeight:600}}>GMAO PRO</div><div style={{fontSize:16,fontWeight:700,marginTop:2}}>Modifier l’OT {editOT.idOT}</div></div><button className="cls" onClick={()=>setEditOT(null)}><XIcon/></button></div>
+            <div className="modal-h"><div><div style={{fontSize:11,color:'var(--t400)',fontWeight:600}}>Gestion maintenance</div><div style={{fontSize:16,fontWeight:700,marginTop:2}}>Modifier l’OT {editOT.idOT}</div></div><button className="cls" onClick={()=>setEditOT(null)}><XIcon/></button></div>
             <div className="modal-b flex fc g14">
               <div className="ir"><label className="irl" style={{marginBottom:4}}>Équipement *</label><select className="input" value={editForm.equipement} onChange={e=>setEditForm(v=>({...v,equipement:e.target.value}))}>{equipements.map(e=><option key={e.idEquipement} value={e.mongoId??''}>{e.nom} – {e.localisation}</option>)}</select></div>
               <div className="g2c" style={{gap:10}}>

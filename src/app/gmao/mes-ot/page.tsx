@@ -70,7 +70,7 @@ export default function MesOTPage() {
   }
 
   async function handleDemarrer(ot: ApiOrdreTravail) {
-    if (!ot.mongoId) return setError('Identifiant de donnÃ©es manquant pour cet OT.')
+    if (!ot.mongoId) return setError('Identifiant de données manquant pour cet OT.')
     setWorkingId(ot.mongoId)
     setError('')
     try {
@@ -79,14 +79,14 @@ export default function MesOTPage() {
       setRunning(r=>({...r,[ot.idOT]:true}))
       setActive(ot.idOT)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'DÃ©marrage impossible')
+      setError(err instanceof Error ? err.message : 'Démarrage impossible')
     } finally {
       setWorkingId('')
     }
   }
 
   async function handleEscalader(ot: ApiOrdreTravail) {
-    if (!ot.mongoId) return setError('Identifiant de donnÃ©es manquant pour cet OT.')
+    if (!ot.mongoId) return setError('Identifiant de données manquant pour cet OT.')
     const motif = window.prompt('Motif de l’escalade', 'Blocage intervention')
     if (!motif) return
     setWorkingId(ot.mongoId)
@@ -102,18 +102,18 @@ export default function MesOTPage() {
 
   async function handleCloturer(idOT: string) {
     const ot = myOTs.find(item => item.idOT === idOT)
-    if (!ot?.mongoId) return setError('Identifiant de donnÃ©es manquant pour cet OT.')
+    if (!ot?.mongoId) return setError('Identifiant de données manquant pour cet OT.')
     setWorkingId(ot.mongoId)
     setError('')
     try {
       replaceOT(await gmaoApi.cloturerOrdreTravail(ot.mongoId, {
         resultat: 'resolved',
-        travailRealise: 'Intervention terminÃ©e depuis Mes OT.',
+        travailRealise: 'Intervention terminée depuis Mes OT.',
         tempsReel: ot.tempsEstime,
       }))
       setCloture(null)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'ClÃ´ture impossible')
+      setError(err instanceof Error ? err.message : 'Clôture impossible')
     } finally {
       setWorkingId('')
     }
@@ -207,7 +207,7 @@ export default function MesOTPage() {
                       {p.quantiteStock<=p.seuilAlerte&&<div style={{fontSize:10,color:'var(--danger)'}}>Stock bas</div>}
                     </div>
                     <button className="btn btn-secondary btn-xs" onClick={async()=>{
-                      if(!p.mongoId) return setError('Identifiant de donnÃ©es manquant pour cette piÃ¨ce.')
+                      if(!p.mongoId) return setError('Identifiant de données manquant pour cette pièce.')
                       const raw = window.prompt(`Quantité à consommer pour ${p.nomPiece}`, '1')
                       const quantite = Number(raw)
                       if(!raw || !Number.isFinite(quantite) || quantite <= 0) return

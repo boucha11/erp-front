@@ -34,7 +34,6 @@ function dateShort(value?: string) {
   return value ? value.slice(0, 10) : '-'
 }
 
-
 function optionalText(value: string) {
   const trimmed = value.trim()
   return trimmed || undefined
@@ -149,7 +148,6 @@ export default function GmaoAvanceePage() {
     observations: '',
   })
   
-
   const planValid = Boolean(plan.nom.trim() && plan.equipement && plan.frequenceJours > 0 && plan.dateProchaine && plan.dureeEstimeeMin > 0)
   const analyseValid = Boolean(analyse.titre.trim() && analyse.equipement && analyse.composant.trim() && analyse.fonction.trim() && analyse.modeDefaillance.trim() && analyse.effet.trim() && analyse.cause.trim() && isFmeaScore(analyse.gravite) && isFmeaScore(analyse.occurrence) && isFmeaScore(analyse.detection) && analyse.actionRecommandee.trim() && analyse.responsable.trim() && analyse.dateAnalyse && analyse.dateEcheance && analyse.dateEcheance >= analyse.dateAnalyse)
 
@@ -462,6 +460,8 @@ export default function GmaoAvanceePage() {
                     <th>Fréquence</th>
                     <th>Prochaine date</th>
                     <th>Durée</th>
+                    <th>Opération</th>
+                    <th>Pièce requise</th>
                     <th>Compliance</th>
                     <th>Actions</th>
                   </tr>
@@ -629,7 +629,7 @@ export default function GmaoAvanceePage() {
                     <th>Périodicité</th>
                     <th>Échéance</th>
                     <th>Statut</th>
-                                      <th>Actions</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -641,7 +641,7 @@ export default function GmaoAvanceePage() {
                       <td>{item.periodiciteMois ?? 12} mois</td>
                       <td>{dateShort(item.dateEcheance)}</td>
                       <td><span className="badge badge-info">{item.statut}</span></td>
-                                          <td><button className="btn btn-danger btn-xs" disabled={saving} onClick={() => handleDeleteConformite(item)}>Supprimer</button></td>
+                      <td><button className="btn btn-danger btn-xs" disabled={saving} onClick={() => handleDeleteConformite(item)}>Supprimer</button></td>
                     </tr>
                   ))}
                   {!data.conformites.length && <tr><td colSpan={7} className="ts2">Aucun contrôle.</td></tr>}
@@ -651,7 +651,6 @@ export default function GmaoAvanceePage() {
           </div>
         </div>
       )}
-
     </AppLayout>
   )
 }

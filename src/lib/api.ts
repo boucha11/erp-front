@@ -202,6 +202,7 @@ export type ApiNotification = {
   lu: boolean
   createdAt: string
   donnees?: {
+    role?: string
     email?: string
     password?: string
     adresse?: string
@@ -209,6 +210,12 @@ export type ApiNotification = {
     cin?: string
     departement?: string
     specialite?: string
+    nomPiece?: string
+    reference?: string
+    quantiteRetiree?: number
+    ancienStock?: number
+    nouveauStock?: number
+    unite?: string
   }
   creePar?: {
     nom?: string
@@ -526,7 +533,7 @@ function mapPiece(item: MongoPiece): ApiPieceDetachee {
     nomPiece: item.nomPiece,
     reference: item.reference,
     description: item.description ?? '',
-    categorie: item.categorie ?? 'mÃ©canique',
+    categorie: item.categorie ?? 'mécanique',
     fournisseur: item.fournisseur ?? '',
     quantiteStock: item.quantiteStock,
     seuilAlerte: item.seuilAlerte,
@@ -599,7 +606,7 @@ function mapAlerte(item: MongoAlerteIA): ApiAlerteIA {
 }
 
 export const gmaoApi = {
-  // RÃ©cupÃ©ration des equipements paginÃƒÂ©e et filtrÃƒÂ©e cÃƒÂ´tÃƒÂ© serveur
+  // Récupération des equipements paginée et filtrée côté serveur
   async getEquipements(params?: { page?: number; limit?: number; search?: string; type?: string }) {
     const query = new URLSearchParams()
     if (params?.page) query.append('page', params.page.toString())
@@ -618,13 +625,13 @@ export const gmaoApi = {
     }
   },
 
-  // RÃ©cupÃ©ration des KPIs calculÃƒÂ©s en direct par le backend pour une machine
+  // Récupération des KPIs calculés en direct par le backend pour une machine
   async getEquipementKPI(id: string) {
     const body = await request<ApiEnvelope<{ mtbf: number; mttr: number; disponibilite: number; nbPannes: number }>>(`/equipements/${id}/kpi`)
     return body.data
   },
 
-  // RÃ©cupÃ©ration de l'historique d'interventions d'un seul equipement
+  // Récupération de l'historique d'interventions d'un seul equipement
   async getEquipementHistorique(id: string, page = 1) {
     const body = await request<PaginatedEnvelope<MongoOrdreTravail>>(`/equipements/${id}/historique?page=${page}&limit=10`)
     return {
@@ -904,8 +911,9 @@ export const gmaoApi = {
     return body.data.notification
   },
   async deleteNotification(id: string) {
-    await request<ApiEnvelope<{ deleted: boolean }>>(`/notifications/${id}`, {
-      method: 'DELETE',
+    await request<ApiEnvelope<{ deleted: boolean }>>(`/notifications/${id}/delete`, {
+      method: 'PUT',
+      body: JSON.stringify({}),
     })
   },
 

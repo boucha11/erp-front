@@ -287,27 +287,27 @@ export default function EquipementsPage() {
           <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Modèle</label><input className="input" value={values.modele} onChange={e => setValues(v => ({ ...v, modele: e.target.value }))} /></div>
         </div>
         <div className="g3c" style={{ gap: 10 }}>
-          <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>N° série</label><input className="input" value={values.numeroSerie} onChange={e => setValues(v => ({ ...v, numeroSerie: e.target.value }))} /></div>
-          <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Coût acquisition</label><input className="input" type="number" min={0} value={values.coutAcquisition} onChange={e => setValues(v => ({ ...v, coutAcquisition: Number(e.target.value) }))} /></div>
+          <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>N° de série</label><input className="input" value={values.numeroSerie} onChange={e => setValues(v => ({ ...v, numeroSerie: e.target.value }))} /></div>
+          <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Coût d'acquisition</label><input className="input" type="number" min={0} value={values.coutAcquisition} onChange={e => setValues(v => ({ ...v, coutAcquisition: Number(e.target.value) }))} /></div>
           <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Valeur nette</label><input className="input" type="number" min={0} value={values.valeurNette} onChange={e => setValues(v => ({ ...v, valeurNette: Number(e.target.value) }))} /></div>
         </div>
         <div className="g2c" style={{ gap: 10 }}>
-          <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Date mise en service</label><input type="date" className="input" value={values.dateMiseEnService} onChange={e => setValues(v => ({ ...v, dateMiseEnService: e.target.value }))} /></div>
-          <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Fréquence préventive jours</label><input className="input" type="number" min={1} value={values.planFrequenceJours} onChange={e => setValues(v => ({ ...v, planFrequenceJours: Number(e.target.value) }))} /></div>
+          <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Date de mise en service</label><input type="date" className="input" value={values.dateMiseEnService} onChange={e => setValues(v => ({ ...v, dateMiseEnService: e.target.value }))} /></div>
+          <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Fréquence préventive (jours)</label><input className="input" type="number" min={1} value={values.planFrequenceJours} onChange={e => setValues(v => ({ ...v, planFrequenceJours: Number(e.target.value) }))} /></div>
         </div>
         <div className="g3c" style={{ gap: 10 }}>
           <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Dernière maintenance</label><input type="date" className="input" value={values.planDerniereMaintenance} onChange={e => setValues(v => ({ ...v, planDerniereMaintenance: e.target.value }))} /></div>
           <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Prochaine maintenance</label><input type="date" className="input" value={values.planProchaineMaintenance} onChange={e => setValues(v => ({ ...v, planProchaineMaintenance: e.target.value }))} /></div>
-          <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Compliance %</label><input className="input" type="number" min={0} max={100} value={values.planCompliancePct} onChange={e => setValues(v => ({ ...v, planCompliancePct: Number(e.target.value) }))} /></div>
+          <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Conformité %</label><input className="input" type="number" min={0} max={100} value={values.planCompliancePct} onChange={e => setValues(v => ({ ...v, planCompliancePct: Number(e.target.value) }))} /></div>
         </div>
         <div className="g2c" style={{ gap: 10 }}>
-          <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>QR code</label><input className="input" value={values.qrCode} onChange={e => setValues(v => ({ ...v, qrCode: e.target.value }))} /></div>
+          <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Code QR</label><input className="input" value={values.qrCode} onChange={e => setValues(v => ({ ...v, qrCode: e.target.value }))} /></div>
           <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>RFID</label><input className="input" value={values.rfidTag} onChange={e => setValues(v => ({ ...v, rfidTag: e.target.value }))} /></div>
         </div>
         <div className="g3c" style={{ gap: 10 }}>
           <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Document</label><input className="input" value={values.documentNom} onChange={e => setValues(v => ({ ...v, documentNom: e.target.value }))} /></div>
-          <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Type document</label><select className="input" value={values.documentType} onChange={e => setValues(v => ({ ...v, documentType: e.target.value as EquipementDocumentType }))}>{documentTypes.map(type => <option key={type} value={type}>{type}</option>)}</select></div>
-          <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Lien document</label><input className="input" value={values.documentUrl} onChange={e => setValues(v => ({ ...v, documentUrl: e.target.value }))} /></div>
+          <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Type de document</label><select className="input" value={values.documentType} onChange={e => setValues(v => ({ ...v, documentType: e.target.value as EquipementDocumentType }))}>{documentTypes.map(type => <option key={type} value={type}>{type}</option>)}</select></div>
+          <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Lien du document</label><input className="input" value={values.documentUrl} onChange={e => setValues(v => ({ ...v, documentUrl: e.target.value }))} /></div>
         </div>
       </>
     )
@@ -462,7 +462,7 @@ export default function EquipementsPage() {
               </div>
               <div className="g2c" style={{ gap: 8 }}>
                 <div className="ir"><span className="irl">Marque / modèle</span><span className="irv">{[sel.marque, sel.modele].filter(Boolean).join(' ') || '-'}</span></div>
-                <div className="ir"><span className="irl">N° série</span><span className="irv">{sel.numeroSerie || '-'}</span></div>
+                <div className="ir"><span className="irl">N° de série</span><span className="irv">{sel.numeroSerie || '-'}</span></div>
               </div>
               <div className="g2c" style={{ gap: 8 }}>
                 <div className="ir"><span className="irl">Fournisseur</span><span className="irv">{sel.fournisseur || '-'}</span></div>
@@ -473,7 +473,7 @@ export default function EquipementsPage() {
                 <div className="ir"><span className="irl">Prochaine maintenance</span><span className="irv">{sel.planPreventif?.prochaineMaintenance || '-'}</span></div>
               </div>
               <div className="g2c" style={{ gap: 8 }}>
-                <div className="ir"><span className="irl">QR code</span><span className="irv">{sel.qrCode || '-'}</span></div>
+                <div className="ir"><span className="irl">Code QR</span><span className="irv">{sel.qrCode || '-'}</span></div>
                 <div className="ir"><span className="irl">RFID</span><span className="irv">{sel.rfidTag || '-'}</span></div>
               </div>
               {!!sel.documents?.length && <div className="ir"><span className="irl">Document</span><span className="irv">{sel.documents[0].nom || sel.documents[0].url || '-'}</span></div>}
@@ -567,49 +567,7 @@ export default function EquipementsPage() {
               <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Désignation Nom *</label><input className="input" value={editForm.nom} onChange={e => setEditForm(v => ({ ...v, nom: e.target.value }))} /></div>
               <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Localisation *</label><input className="input" value={editForm.localisation} onChange={e => setEditForm(v => ({ ...v, localisation: e.target.value }))} /></div>
               <div className="g2c" style={{ gap: 10 }}>
-                <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>État</label><select className="input" value={editForm.etat} onChange={e => setEditForm(v => ({ ...v, etat: e.target.value as Equipement['etat'] }))}><option value="operational">Opérationnel</option><option value="maintenance">Maintenance</option><option value="failure">Panne</option><option value="standby">En réserve</option></select></div>
-                <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Date installation</label><input type="date" className="input" value={editForm.dateInstallation} onChange={e => setEditForm(v => ({ ...v, dateInstallation: e.target.value }))} /></div>
-              </div>
-              {renderEquipementExtraFields(editForm, setEditForm)}
-              <div className="flex g8 mt4">
-                <button className="btn btn-primary" disabled={saving} style={{ flex: 1, justifyContent: 'center' }} onClick={handleUpdateEquipement}>
-                  {saving ? 'Enregistrement...' : 'Enregistrer les modifications'}
-                </button>
-                <button className="btn btn-secondary" onClick={() => setEditing(null)}>Annuler</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Modale de Création Équipement */}
-      {adding && (
-        <div className="modal-bg" onClick={e => { if (e.target === e.currentTarget) setAdding(false) }}>
-          <div className="modal">
-            <div className="modal-h">
-              <div>
-                <div style={{ fontSize: 11, color: 'var(--t400)', fontWeight: 600 }}>RÉFÉRENTIEL COMPOSANTS</div>
-                <div style={{ fontSize: 16, fontWeight: 700, marginTop: 2 }}>Créer une fiche machine</div>
-              </div>
-              <button className="cls" onClick={() => setAdding(false)}><XIcon /></button>
-            </div>
-            <div className="modal-b flex fc g14">
-              <div className="g2c" style={{ gap: 10 }}>
-                <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>ID Équipement *</label><input className="input" value={form.idEquipement} onChange={e => setForm(v => ({ ...v, idEquipement: e.target.value }))} placeholder="ex: MAC-042" /></div>
-                <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Famille *</label><select className="input" value={form.type} onChange={e => setForm(v => ({ ...v, type: e.target.value }))}>{equipementTypes.map(type => <option key={type} value={type}>{type}</option>)}</select></div>
-              </div>
-              <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Désignation nom *</label><input className="input" value={form.nom} onChange={e => setForm(v => ({ ...v, nom: e.target.value }))} placeholder="ex: Tour numérique atelier" /></div>
-              <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Localisation géographique *</label><input className="input" value={form.localisation} onChange={e => setForm(v => ({ ...v, localisation: e.target.value }))} placeholder="ex: Ligne assemblage B" /></div>
-              <div className="g2c" style={{ gap: 10 }}>
-                <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>État Initial</label><select className="input" value={form.etat} onChange={e => setForm(v => ({ ...v, etat: e.target.value as Equipement['etat'] }))}><option value="operational">Opérationnel</option><option value="maintenance">Maintenance</option><option value="failure">Panne Extrême</option><option value="standby">En Réserve</option></select></div>
-                <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>Date installation</label><input type="date" className="input" value={form.dateInstallation} onChange={e => setForm(v => ({ ...v, dateInstallation: e.target.value }))} /></div>
-              </div>
-              {renderEquipementExtraFields(form, setForm)}
-              <div className="flex g8 mt4">
-                <button className="btn btn-primary" disabled={saving} style={{ flex: 1, justifyContent: 'center' }} onClick={handleCreateEquipement}>
-                  {saving ? 'Enregistrement...' : "Valider l'implantation"}
-                </button>
-                <button className="btn btn-secondary" onClick={() => setAdding(false)}>Annuler</button>
+                <div className="ir"><label className="irl" style={{ marginBottom: 4 }}>État</label><select className="input" value={editForm.etat} onChange={e => setEditForm(v => ({ ...v, etat: e.target.value as Equipement['etat'] }))}><option value="operational">Opérationnel</option><option value="maintenance">Maintenance</option><option value="failure">Panne</option></select></div>
               </div>
             </div>
           </div>

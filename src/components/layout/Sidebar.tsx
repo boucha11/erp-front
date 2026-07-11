@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -45,7 +45,7 @@ export default function Sidebar() {
   };
   const dashboardPath = dashboardMap[user.role] || "/dashboard";
 
-  // â”€â”€ Nav item lists â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // -- Nav item lists ----------------------------------------------------------
 
   const adminItems: NavItem[] = [
     { href: "/dashboard/admin",            label: t("dashboard"),        icon: LayoutDashboard },
@@ -58,7 +58,7 @@ export default function Sidebar() {
     { href: "/dashboard/admin/purchase",   label: t("purchaseModule"),   icon: Receipt         },
     { href: "/dashboard/admin/depots",     label: "Depots",              icon: Warehouse       },
     { href: "/dashboard/production",       label: "Production",          icon: Factory         },
-    { href: "/dashboard/gmao",             label: "GMAO",                icon: Wrench          },
+    { href: "/dashboard/gmao",             label: "Gestion maintenance",                icon: Wrench          },
     { href: "/dashboard/admin/activity",   label: t("activity"),         icon: Activity        },
   ];
 
@@ -109,14 +109,14 @@ export default function Sidebar() {
     { href: "/dashboard/commercial/carriers",       label: t("carriersTitle") || "Carriers",    icon: Truck           },
     { href: "/dashboard/commercial/vehicule",       label: t("fleetTitle") || "Vehicles",       icon: Car             },
     { href: "/dashboard/commercial/prices",         label: "Prix de vente",                     icon: Tag             },
-    { href: "/dashboard/commercial/regions",        label: t("regionsTitle") || "RÃ©gions",      icon: Globe           },
+    { href: "/dashboard/commercial/regions",        label: t("regionsTitle") || "Régions",      icon: Globe           },
     { href: "/dashboard/commercial/returns",        label: t("returnsRefunds"),                 icon: RotateCcw       },
     { href: "/dashboard/commercial/backorders",     label: t("backorders") || "Backorders",     icon: RotateCcw       },
     { href: "/dashboard/commercial/approvals",      label: "Approbations",                      icon: ShieldAlert     },
-    { href: "/dashboard/commercial/deliveries",     label: "RÃ©ceptions",                        icon: ClipboardCheck  },
+    { href: "/dashboard/commercial/deliveries",     label: "Réceptions",                        icon: ClipboardCheck  },
     { href: "/dashboard/commercial/documents",      label: "Documents",                         icon: BookMarked      },
     { href: "/dashboard/commercial/reports",        label: t("reportsKpi") || "Reports",        icon: BarChart3       },
-    { href: "/dashboard/commercial/settings",       label: "ParamÃ¨tres",                        icon: Settings        },
+    { href: "/dashboard/commercial/settings",       label: "Paramètres",                        icon: Settings        },
   ];
 
   const stockItems: NavItem[] = [
@@ -128,7 +128,7 @@ export default function Sidebar() {
     { href: "/dashboard/stock/alerts",      label: t("stockAlertsMenu"), icon: TriangleAlert   },
     { href: "/dashboard/stock/inventories", label: t("inventories"),     icon: ClipboardList   },
     { href: "/dashboard/stock/depots",      label: t("depots"),          icon: Warehouse       },
-    { href: "/dashboard/stock/deliveries",  label: "RÃ©ceptions",         icon: Truck           },
+    { href: "/dashboard/stock/deliveries",  label: "Réceptions",         icon: Truck           },
     { href: "/dashboard/stock/rapports",    label: "Rapports",           icon: BookMarked      },
     { href: "/dashboard/stock/documents",   label: "Documents",          icon: FolderOpen      },
     { href: "/dashboard/stock/settings",    label: t("settings"),        icon: Settings        },
@@ -163,7 +163,7 @@ export default function Sidebar() {
     { href: "/dashboard/achat/invoices",  label: "Invoices",                               icon: Receipt         },
     { href: "/dashboard/achat/payments",  label: "Payments",                               icon: CreditCard      },
     { href: "/dashboard/achat/returns",   label: "Returns",                                icon: RotateCcw       },
-    { href: "/dashboard/achat/categories",label: "CatÃ©gories",                             icon: Tag             },
+    { href: "/dashboard/achat/categories",label: "Catégories",                             icon: Tag             },
     { href: "/dashboard/achat/calendar",  label: "Calendrier",                             icon: Calendar        },
     { href: "/dashboard/achat/documents", label: "Documents",                              icon: BookMarked      },
     { href: "/dashboard/achat/reports",   label: t("reports"),                             icon: BarChart3       },
@@ -176,18 +176,18 @@ export default function Sidebar() {
     { href: "/dashboard/stock/items",       label: t("stockItems"),  icon: BarChart3       },
     { href: "/dashboard/stock/movements",   label: t("movements"),   icon: FileText        },
     { href: "/dashboard/stock/inventories", label: t("inventories"), icon: ClipboardList   },
-    { href: "/dashboard/stock/deliveries",  label: "RÃ©ceptions",     icon: Truck           },
+    { href: "/dashboard/stock/deliveries",  label: "Réceptions",     icon: Truck           },
     { href: "/dashboard/depot/rapports",    label: "Rapports",       icon: BookMarked      },
     { href: "/dashboard/depot/documents",   label: "Documents",      icon: FolderOpen      },
   ];
 
   const productionItems: NavItem[] = [
     { href: "/dashboard/production", label: "Production", icon: Factory },
-    { href: "/dashboard/gmao",       label: "GMAO",       icon: Wrench  },
+    { href: "/dashboard/gmao",       label: "Gestion maintenance",       icon: Wrench  },
   ];
 
   const maintenanceItems: NavItem[] = [
-    { href: "/dashboard/gmao", label: "GMAO", icon: Wrench },
+    { href: "/dashboard/gmao", label: "Gestion maintenance", icon: Wrench },
   ];
 
   const employeeItems: NavItem[] = [
@@ -211,7 +211,7 @@ export default function Sidebar() {
 
   const items = itemsMap[user.role] || employeeItems;
 
-  // â”€â”€ Render â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // -- Render ------------------------------------------------------------------
 
   return (
     <motion.aside

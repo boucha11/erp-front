@@ -1,10 +1,10 @@
-﻿import axios from "axios";
+import axios from "axios";
 
 const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api",
 });
 
-// In-memory token store â€” set by AuthContext after login
+// In-memory token store - set by AuthContext after login
 let _token: string | null = null;
 
 export const setAuthToken = (token: string | null) => {

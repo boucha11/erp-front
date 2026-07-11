@@ -218,7 +218,7 @@ export default function KPIPage() {
     <AppLayout>
       <div className="ph flex ic jb">
         <div>
-          <h1>KPI &amp; Rapports GMAO</h1>
+          <h1>KPI &amp; Rapports Gestion maintenance</h1>
           <p>Indicateurs calculés depuis le backend de maintenance</p>
         </div>
         <div className="flex g8">

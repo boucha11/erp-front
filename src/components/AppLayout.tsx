@@ -78,11 +78,11 @@ const ERP_HOME: Record<string,string> = {
 }
 
 const PAGE_TITLE: Record<string,string> = {
-  '/gmao/dashboard':'Tableau de bord GMAO', '/gmao/ordres-travail':'Ordres de travail',
+  '/gmao/dashboard':'Tableau de bord Gestion maintenance', '/gmao/ordres-travail':'Ordres de travail',
   '/gmao/mes-ot':'Mes OT du jour', '/gmao/planning':'Planning interventions',
-  '/gmao/equipements':'RÃ©fÃ©rentiel equipements', '/gmao/iot':'Supervision IoT simulÃ©e',
-  '/gmao/pieces':'Pieces dÃ©tachÃ©es', '/gmao/techniciens':'Techniciens',
-  '/gmao/gmao-avancee':'GMAO avancÃ©e',
+  '/gmao/equipements':'Référentiel equipements', '/gmao/iot':'Supervision IoT simulée',
+  '/gmao/pieces':'Pieces détachées', '/gmao/techniciens':'Techniciens',
+  '/gmao/gmao-avancee':'Gestion maintenance avancee',
   '/gmao/gmao-avancee/preventif':'Plans preventifs',
   '/gmao/gmao-avancee/analyse':'AMDEC / FMEA',
   '/gmao/rca':'RCA / 5 Pourquoi',
@@ -169,7 +169,7 @@ function Sidebar() {
     <aside className="sidebar">
       <div className="logo">
         <div className="logo-icon"><WrenchLucide size={16} /></div>
-        <div><div className="logo-name">GMAO Pro</div><div className="logo-ver">ERP Industriel v3.0</div></div>
+        <div><div className="logo-name">Gestion maintenance</div><div className="logo-ver">ERP Industriel v3.0</div></div>
       </div>
 
       <nav className="nav-g">
@@ -219,6 +219,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [user, setUser] = useState<SessionUser | null>(null)
   const [notifications, setNotifications] = useState<ApiNotification[]>([])
+  const [deletingNotificationId, setDeletingNotificationId] = useState<string | null>(null)
   const unreadNotifications = notifications.filter(n => !n.lu).length
   const erpHome = erpUser ? ERP_HOME[erpUser.role] ?? '/dashboard' : '/dashboard'
   useEffect(() => { setKey(k => k + 1) }, [path])
@@ -269,14 +270,21 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     } catch {}
   }
   async function handleDeleteNotification(id: string) {
+    if (deletingNotificationId === id) return
+
+    const previousNotifications = notifications
+    setDeletingNotificationId(id)
+    setNotifications(items => items.filter(item => item._id !== id))
+
     try {
       await gmaoApi.deleteNotification(id)
-      setNotifications(items => items.filter(item => item._id !== id))
-      gmaoApi.getNotifications()
-        .then(data => setNotifications(data.notifications))
-        .catch(() => {})
+      const data = await gmaoApi.getNotifications()
+      setNotifications(data.notifications)
     } catch (err) {
+      setNotifications(previousNotifications)
       window.alert(err instanceof Error ? err.message : 'Suppression impossible')
+    } finally {
+      setDeletingNotificationId(null)
     }
   }
 
@@ -286,18 +294,18 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <div className="main">
         <header className="topbar">
           <div>
-            <div style={{fontSize:13.5,fontWeight:600,color:'var(--t900)'}}>{PAGE_TITLE[path] ?? 'GMAO Pro'}</div>
+            <div style={{fontSize:13.5,fontWeight:600,color:'var(--t900)'}}>{PAGE_TITLE[path] ?? 'Gestion maintenance'}</div>
             <div style={{fontSize:11,color:'var(--t400)',textTransform:'capitalize'}}>{today}</div>
           </div>
                     <div className="mla flex ic g10">
             <Link className="btn btn-secondary btn-sm gmao-top-return" href={erpHome}><ArrowLeft size={14} />Retour ERP</Link>
-            <div className="ts"><span className="dot dot-ok" />SystÃ¨me opÃ©rationnel</div>
+            <div className="ts"><span className="dot dot-ok" />Système opérationnel</div>
             <div className="srch"><SearchLucide size={13} />Rechercher...</div>
             <div style={{position:'relative'}}>
               <button
                 className="btn btn-secondary btn-icon btn-sm"
-                aria-label="ParamÃ¨tres"
-                title="ParamÃ¨tres"
+                aria-label="Paramètres"
+                title="Paramètres"
                 onClick={()=>setSettingsOpen(v=>!v)}
                 style={{position:'relative'}}
               >
@@ -312,7 +320,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <div className="card" style={{position:'absolute',right:0,top:34,width:340,zIndex:50,padding:10,boxShadow:'var(--sh-lg)'}}>
                   <div style={{padding:'6px 8px 10px',borderBottom:'1px solid var(--border)',marginBottom:8}}>
                     <div style={{fontSize:12,fontWeight:700,color:'var(--t900)'}}>
-                      {user ? `${user.prenom ?? ''} ${user.nom ?? ''}`.trim() || user.email : 'Session non connectÃ©e'}
+                      {user ? `${user.prenom ?? ''} ${user.nom ?? ''}`.trim() || user.email : 'Session non connectée'}
                     </div>
                     <div style={{fontSize:11,color:'var(--t400)',marginTop:2}}>{user?.email ?? 'Veuillez vous connecter'}</div>
                     <div className="chip" style={{marginTop:8}}>{ROLES[role].label}</div>
@@ -336,14 +344,20 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                               <div style={{fontSize:11.5,color:'var(--t500)',lineHeight:1.45}}>{n.message}</div>
                               {n.donnees&&(
                                 <div className="mono" style={{fontSize:11,marginTop:6,color:'var(--t700)',lineHeight:1.5}}>
-                                  Email: {n.donnees.email || '-'}<br/>
-                                  MDP: {n.donnees.password || '-'}<br/>
-                                  Adresse: {n.donnees.adresse || '-'}
+                                  {n.donnees.role && <>Type: {n.donnees.role}<br/></>}
+                                  {n.donnees.email && <>Email: {n.donnees.email}<br/></>}
+                                  {n.donnees.password && <>MDP: {n.donnees.password}<br/></>}
+                                  {n.donnees.adresse && <>Adresse: {n.donnees.adresse}<br/></>}
+                                  {n.donnees.nomPiece && <>Piece: {n.donnees.nomPiece}<br/></>}
+                                  {n.donnees.reference && <>Reference: {n.donnees.reference}<br/></>}
+                                  {n.donnees.quantiteRetiree !== undefined && <>Quantite retiree: {n.donnees.quantiteRetiree} {n.donnees.unite || ''}<br/></>}
+                                  {n.donnees.ancienStock !== undefined && <>Ancien stock: {n.donnees.ancienStock}<br/></>}
+                                  {n.donnees.nouveauStock !== undefined && <>Nouveau stock: {n.donnees.nouveauStock}</>}
                                 </div>
                               )}
                               <div className="flex ic g6" style={{marginTop:7}}>
-                                {!n.lu&&<button className="btn btn-secondary btn-xs" onClick={()=>handleReadNotification(n._id)}>Marquer lu</button>}
-                                <button className="btn btn-secondary btn-xs" style={{color:'var(--danger)'}} onClick={()=>handleDeleteNotification(n._id)}>Supprimer</button>
+                                {!n.lu&&<button type="button" className="btn btn-secondary btn-xs" onClick={(event)=>{event.preventDefault(); event.stopPropagation(); handleReadNotification(n._id)}}>Marquer lu</button>}
+                                <button type="button" className="btn btn-secondary btn-xs" disabled={deletingNotificationId===n._id} style={{color:'var(--danger)',opacity:deletingNotificationId===n._id?0.65:1}} onClick={(event)=>{event.preventDefault(); event.stopPropagation(); handleDeleteNotification(n._id)}}>{deletingNotificationId===n._id?'Suppression...':'Supprimer'}</button>
                               </div>
                             </div>
                           ))}
@@ -351,7 +365,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                       </div>
                     )}
                     {user ? (
-                      <button className="nav-a" style={{width:'100%',border:0,background:'transparent',fontFamily:'var(--font)',textAlign:'left',color:'var(--danger)'}} onClick={handleLogout}>DÃ©connexion</button>
+                      <button className="nav-a" style={{width:'100%',border:0,background:'transparent',fontFamily:'var(--font)',textAlign:'left',color:'var(--danger)'}} onClick={handleLogout}>Déconnexion</button>
                     ) : (
                       <button className="nav-a" style={{width:'100%',border:0,background:'transparent',fontFamily:'var(--font)',textAlign:'left'}} onClick={handleLogin}>Connexion</button>
                     )}

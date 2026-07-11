@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -163,7 +163,7 @@ export default function LoginPage() {
             <div className="relative">
               <input
                 type={showPwd ? "text" : "password"}
-                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                placeholder="••••••••"
                 className="w-full bg-gray-100 dark:bg-[#0a1020] border border-[#1b2a6b]/20 dark:border-[#1b2a6b]/30 focus:border-[#c8202f]/60 focus:outline-none p-3 pr-11 rounded-lg transition-colors text-gray-900 dark:text-white font-mono text-sm placeholder-gray-400"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
@@ -181,7 +181,7 @@ export default function LoginPage() {
 
           {error && (
             <div className="rounded-lg border border-red-200 bg-red-50 dark:border-red-900/40 dark:bg-red-950/30 px-3 py-2 text-xs font-mono text-red-500 dark:text-red-400 tracking-wide">
-              âœ— {error}
+              × {error}
             </div>
           )}
 
